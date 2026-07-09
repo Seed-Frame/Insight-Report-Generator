@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Generate a report{% endblock %}
+{% block content %}
+  <section class="app-grid">
+    <form method="POST" class="form-card">
+      <h2>New report</h2>
+      <label>Client / business name
+        <input type="text" name="client_name" value="{{ client_name }}">
+      </label>
+      <label>Industry
+        <input type="text" name="industry" value="{{ industry }}">
+      </label>
+      <label>Research focus or question
+        <input type="text" name="focus" placeholder="e.g. Should we launch a loyalty program?">
+      </label>
+      <label>Raw research material
+        <textarea name="raw_notes" rows="14" placeholder="Paste interview notes, survey responses, competitor observations, etc."></textarea>
+      </label>
+      {% if error %}<p class="flash flash-error">{{ error }}</p>{% endif %}
+      <button type="submit" class="btn-primary">Generate report</button>
+    </form>
+
+    <div class="preview-card">
+      {% if report %}
+        <h2>{{ report.title }}</h2>
+
+        <h3>Executive Summary</h3>
+        <p>{{ report.executive_summary }}</p>
+
+        {% if report.key_findings %}
+          <h3>Key Findings</h3>
+          <ul>{% for f in report.key_findings %}<li>{{ f }}</li>{% endfor %}</ul>
+        {% endif %}
+
+        {% if report.insights %}
+          <h3>Insights</h3>
+          {% for item in report.insights %}
+            <p><strong>{{ item.heading }}</strong><br>{{ item.body }}</p>
+          {% endfor %}
+        {% endif %}
+
+        {% if report.recommendations %}
+          <h3>Recommendations</h3>
+          <ul>{% for r in report.recommendations %}<li>{{ r }}</li>{% endfor %}</ul>
+        {% endif %}
+
+        {% if report.methodology %}
+          <h3>Methodology</h3>
+          <p>{{ report.methodology }}</p>
+        {% endif %}
+
+        <a href="{{ url_for('download') }}" class="btn-primary">Download as Word Document</a>
+      {% else %}
+        <p class="muted">Your generated report will appear here.</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Insight Report Generator{% endblock %}
+{% block content %}
+  <section class="hero">
+    <h1>Turn raw research notes into client-ready reports in minutes.</h1>
+    <p>Paste in interview notes, survey data, or competitor scans. Get back a
+       structured, polished report you can send straight to a client — as a
+       downloadable Word document.</p>
+    {% if user %}
+      <a href="{{ url_for('app_page') }}" class="btn-primary">Go to the app</a>
+    {% else %}
+      <a href="{{ url_for('signup') }}" class="btn-primary">Get started</a>
+      <a href="{{ url_for('pricing') }}" class="btn-secondary">See pricing</a>
+    {% endif %}
+  </section>
+{% endblock %}

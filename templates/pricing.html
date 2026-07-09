@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Pricing{% endblock %}
+{% block content %}
+  <section class="pricing-card">
+    <h2>Simple pricing</h2>
+    <p class="price">$29<span>/month</span></p>
+    <ul>
+      <li>Unlimited report generation</li>
+      <li>Download as Word document</li>
+      <li>Cancel anytime</li>
+    </ul>
+    {% if user %}
+      <a href="{{ url_for('checkout') }}" class="btn-primary">Subscribe</a>
+    {% else %}
+      <a href="{{ url_for('signup') }}" class="btn-primary">Sign up to subscribe</a>
+    {% endif %}
+    <p class="muted">Running in Stripe test mode — use card number
+      4242 4242 4242 4242, any future expiry date, and any CVC.</p>
+  </section>
+{% endblock %}

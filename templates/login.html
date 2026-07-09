@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+  <section class="form-card">
+    <h2>Log in</h2>
+    <form method="POST">
+      <label>Email
+        <input type="email" name="email" required>
+      </label>
+      <label>Password
+        <input type="password" name="password" required>
+      </label>
+      <button type="submit" class="btn-primary">Log in</button>
+    </form>
+    <p class="muted">No account yet? <a href="{{ url_for('signup') }}">Sign up</a></p>
+  </section>
+{% endblock %}

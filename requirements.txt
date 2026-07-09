@@ -1,0 +1,7 @@
+flask
+gunicorn
+python-dotenv
+supabase
+stripe
+anthropic
+python-docx

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Account{% endblock %}
+{% block content %}
+  <section class="form-card">
+    <h2>Account</h2>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Subscription status:</strong>
+      {% if subscription %}{{ subscription.status }}{% else %}inactive{% endif %}
+    </p>
+    {% if subscription and subscription.status == "active" %}
+      <a href="{{ url_for('billing_portal') }}" class="btn-secondary">Manage subscription</a>
+    {% else %}
+      <a href="{{ url_for('pricing') }}" class="btn-primary">Subscribe</a>
+    {% endif %}
+  </section>
+{% endblock %}
